@@ -4,7 +4,7 @@ import { CliError } from './errors.js'
 
 export const interactive = () => !!process.stdin.isTTY
 
-/** One trailing newline is the shell's, not the value's: `echo x |` and `read-dot-env X |` both add one. */
+/** One trailing newline is the shell's, not the value's: `echo x |` and `printenv X |` both add one. */
 export function stripTrailingNewline(s: string) {
   return s.replace(/\r?\n$/, '')
 }
@@ -39,7 +39,7 @@ function hidden(prompt: string): Promise<string> {
  */
 export async function readValue(prompt: string): Promise<string> {
   const v = interactive() ? await hidden(prompt) : await readStdin()
-  if (!v) throw new CliError('The value is empty.', 'Pipe it in, e.g. read-dot-env KEY | fabrik env set KEY …')
+  if (!v) throw new CliError('The value is empty.', 'Pipe it in, e.g. printenv KEY | fabrik env set KEY …')
   return v
 }
 

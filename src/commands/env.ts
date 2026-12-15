@@ -80,8 +80,8 @@ export function register(program: Command) {
       'after',
       `
 Examples:
-  $ fabrik env set STRIPE_KEY production --secret        prompts for the value
-  $ read-dot-env STRIPE_KEY | fabrik env set STRIPE_KEY all --secret --yes
+  $ fabrik env set STRIPE_KEY production --secret     prompts for the value
+  $ printenv STRIPE_KEY | fabrik env set STRIPE_KEY all --secret --yes
   $ op read op://Dev/Linear/secret | fabrik env set LINEAR_WEBHOOK_SECRET preview --secret`,
     )
     .action(

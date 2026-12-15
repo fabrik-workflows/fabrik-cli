@@ -17,7 +17,7 @@ fabrik env set STRIPE_KEY production --secret
 
 # Pipe it from a secret store or a dotenv file
 op read op://Dev/Stripe/key | fabrik env set STRIPE_KEY all --secret --yes
-read-dot-env LINEAR_WEBHOOK_SECRET | fabrik env set LINEAR_WEBHOOK_SECRET preview --secret
+printenv LINEAR_WEBHOOK_SECRET | fabrik env set LINEAR_WEBHOOK_SECRET preview --secret
 ```
 
 Secrets are encrypted and write-only. Nobody can read them back, including through the CLI.
