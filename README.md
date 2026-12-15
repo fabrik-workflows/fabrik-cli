@@ -1,6 +1,6 @@
 # Fabrik CLI
 
-The command line for [Fabrik](https://app.fbrk.cloud), the webhook workflow tool.
+The command line for [Fabrik](https://fbrk.cloud), the webhook workflow tool.
 
 ```sh
 npm install -g @fbrk/cli
