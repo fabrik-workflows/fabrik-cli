@@ -8,9 +8,9 @@ Fabrik is three repos. A change in one often needs a change in another.
 
 | Repo | Local path | What it is |
 | --- | --- | --- |
-| [adamjstevens/fabrik](https://github.com/adamjstevens/fabrik) (private) | `~/Projects/chain` | The app, MCP server, OAuth server, docs (`apps/docs`) and marketing site. |
-| [adamjstevens/fabrik-skills](https://github.com/adamjstevens/fabrik-skills) | `~/Projects/fabrik-skills` | The Claude Code plugin and `fabrik` skill that teach agents to use Fabrik. |
-| [adamjstevens/fabrik-cli](https://github.com/adamjstevens/fabrik-cli) | `~/Projects/fabrik-cli` | This repo. |
+| [fabrik-workflows/fabrik](https://github.com/fabrik-workflows/fabrik) (private) | `~/Projects/chain` | The app, MCP server, OAuth server, docs (`apps/docs`) and marketing site. |
+| [fabrik-workflows/fabrik-skills](https://github.com/fabrik-workflows/fabrik-skills) | `~/Projects/fabrik-skills` | The Claude Code plugin and `fabrik` skill that teach agents to use Fabrik. |
+| [fabrik-workflows/fabrik-cli](https://github.com/fabrik-workflows/fabrik-cli) | `~/Projects/fabrik-cli` | This repo. |
 
 ## How it works
 

@@ -1,6 +1,6 @@
 {
   "name": "@fbrk/cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The Fabrik command line: sign in, manage env vars and call Fabrik from scripts and agents.",
   "license": "MIT",
   "type": "module",
@@ -14,7 +14,7 @@
     "node": ">=20"
   },
   "homepage": "https://docs.fbrk.cloud",
-  "repository": "https://github.com/adamjstevens/fabrik-cli",
+  "repository": "https://github.com/fabrik-workflows/fabrik-cli",
   "keywords": [
     "fabrik",
     "webhooks",

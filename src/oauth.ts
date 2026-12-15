@@ -79,7 +79,7 @@ async function clientId(host: string, meta: ServerMetadata): Promise<string> {
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({
       client_name: 'Fabrik CLI',
-      client_uri: 'https://github.com/adamjstevens/fabrik-cli',
+      client_uri: 'https://github.com/fabrik-workflows/fabrik-cli',
       redirect_uris: [`http://127.0.0.1${REDIRECT_PATH}`],
       grant_types: ['authorization_code', 'refresh_token'],
       response_types: ['code'],
