@@ -7,6 +7,8 @@ import { bold, dim, info, json, success, table, truncate, yellow } from '../outp
 
 interface EnvRow {
   key: string
+  /** `value`, `secret`, or a minted type whose value Fabrik fetches. Absent from older servers. */
+  type?: string
   secret: boolean
   production: string | null
   preview: string | null
@@ -29,8 +31,22 @@ const KEY = /^[A-Z_][A-Z0-9_]*$/
 type Global = { url?: string }
 const host = (cmd: Command) => resolveHost((cmd.optsWithGlobals() as Global).url)
 
-const cell = (v: string | null, secret: boolean) =>
-  v === null ? dim('—') : secret ? 'Encrypted' : truncate(v, 32)
+const TYPES: Record<string, string> = {
+  value: 'Plain',
+  secret: 'Secret',
+  client_credentials: 'Client credentials',
+  github_app: 'GitHub App',
+  google_service_account: 'Google service account',
+  oauth: 'OAuth',
+}
+const minted = (r: EnvRow) => !!r.type && r.type !== 'value' && r.type !== 'secret'
+
+/** Plain values, "Encrypted" for secrets, and the token's state for minted variables. */
+const cell = (r: EnvRow, v: string | null) => {
+  if (v === null) return dim('—')
+  if (minted(r)) return /^(ready|signed in)/.test(v) ? truncate(v, 32) : yellow(truncate(v, 32))
+  return r.secret ? 'Encrypted' : truncate(v, 32)
+}
 
 async function target(given: string | undefined): Promise<Target> {
   if (given) {
@@ -49,7 +65,7 @@ export function register(program: Command) {
   env
     .command('ls')
     .alias('list')
-    .description('List env vars. Secret values are never shown.')
+    .description('List env vars. Secret values are never shown; minted ones show their token’s state.')
     .option('--json', 'print JSON')
     .action(async (opts: { json?: boolean }, cmd: Command) => {
       const rows = await callTool<EnvRow[]>(host(cmd), 'list_env_vars')
@@ -59,9 +75,9 @@ export function register(program: Command) {
         ['KEY', 'TYPE', 'PRODUCTION', 'PREVIEW', 'USED BY'],
         rows.map((r) => [
           r.key,
-          r.secret ? 'Secret' : 'Plain',
-          cell(r.production, r.secret),
-          cell(r.preview, r.secret),
+          TYPES[r.type ?? (r.secret ? 'secret' : 'value')] ?? r.type ?? '',
+          cell(r, r.production),
+          cell(r, r.preview),
           r.usedBy.length ? `${r.usedBy.length} action${r.usedBy.length === 1 ? '' : 's'}` : dim('unused'),
         ]),
       )
